@@ -9,11 +9,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ragulsundaram.github.io/mute-ai-site/">
   <meta property="og:title" content="Mute AI: cover the AI posts in your LinkedIn feed">
-  <meta property="og:description" content="One switch covers LinkedIn posts about AI. One click shows any post again.">
+  <meta property="og:description" content="A Chrome extension that covers LinkedIn posts about AI. One switch turns it on, and one click shows any post again.">
   <meta property="og:image" content="https://ragulsundaram.github.io/mute-ai-site/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" href="icon.png">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,135 +22,467 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="av-short" viewBox="0 0 100 100"><path d="M30 44c-4-28 44-28 40 0z" fill="var(--h)"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="var(--t)"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="var(--k)"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="var(--k)"/><path d="M33 38c8 0 26 0 34-6 0-18-36-16-34 6z" fill="var(--h)"/></symbol>
+  <symbol id="av-long" viewBox="0 0 100 100"><path d="M27 46c-3-30 49-30 46 0l3 28H24z" fill="var(--h)"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="var(--t)"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="var(--k)"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="var(--k)"/><path d="M34 40c6-2 22-4 27-12 3 6 5 8 6 14 1-22-34-24-33-2z" fill="var(--h)"/></symbol>
+  <symbol id="av-bun" viewBox="0 0 100 100"><circle cx="50" cy="16" r="10" fill="var(--h)"/><path d="M30 44c-2-26 42-26 40 0z" fill="var(--h)"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="var(--t)"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="var(--k)"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="var(--k)"/><path d="M33 40c4-8 30-8 34 0 1-20-35-20-34 0z" fill="var(--h)"/></symbol>
+  <symbol id="av-beard" viewBox="0 0 100 100"><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="var(--t)"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="var(--k)"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="var(--k)"/><path d="M35 52c2 18 28 18 30 0l2 4c-3 20-31 20-34 0z" fill="var(--h)"/><path d="M33 36c4-14 30-14 34 0-8-5-26-5-34 0z" fill="var(--h)"/></symbol>
+</svg>
+<header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Mute AI</a>
-    <nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
-    <a class="btn solid sm" href="https://chromewebstore.google.com/detail/mute-ai/necbjnkaogifcelnmlgcmocldhnmdkdp" target="_blank" rel="noopener">Get Mute AI</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#what">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#match">Matching</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">Help</a>
+    </nav>
+    <a class="btn solid sm" href="https://chromewebstore.google.com/detail/mute-ai/necbjnkaogifcelnmlgcmocldhnmdkdp" target="_blank" rel="noopener">Add to Chrome</a>
   </div>
 </header>
 
 <main id="main">
+  <!-- Hero -->
   <div class="hero">
     <div class="wrap">
-      <div class="eyebrow"><i></i>Chrome extension</div>
-      <h1>Mute <span class="muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.500 6.500a8 8 0 1 0 11 0"/></svg>AI posts</span> on LinkedIn.</h1>
-      <p class="lede">One switch covers the posts that talk about AI. One click shows any of them again.</p>
+      <div class="eyebrow"><i></i>Chrome extension for LinkedIn</div>
+      <h1>Mute the AI <span class="hl">talk</span>.</h1>
+      <p class="lede">One switch covers the LinkedIn posts that talk about AI. One click shows any of them again.</p>
       <div class="cta-row">
-        <a class="btn solid" href="https://chromewebstore.google.com/detail/mute-ai/necbjnkaogifcelnmlgcmocldhnmdkdp" target="_blank" rel="noopener"><img src="chrome.svg" alt="">Add to Chrome</a>
-        <a class="btn" href="#demo">Try it below</a>
+        <a class="btn solid" href="https://chromewebstore.google.com/detail/mute-ai/necbjnkaogifcelnmlgcmocldhnmdkdp" target="_blank" rel="noopener"><img src="chrome.svg" alt="" width="20" height="20">Add to Chrome</a>
+        <a class="btn" href="#how">See how it works</a>
       </div>
-      <p class="fine">No account. Nothing leaves your browser.</p>
+      <p class="platforms">No account needed. Nothing leaves your browser.</p>
 
-      <div class="stage" id="demo">
-        <div class="demo-badge"><i></i>Flip the switch, or write your own post</div>
-        <div class="browser">
+      <!-- The demo: a made-up feed, checked by the extension's own rules (detect.js). -->
+      <div class="stage" id="stage" role="group" aria-label="Interactive preview: a made-up work feed with the Mute AI switch">
+        <div class="demo-badge" aria-hidden="true"><i class="pulse"></i>Flip the switch, or write your own post</div>
+        <div class="browser" id="demo">
           <div class="bw-top" aria-hidden="true">
             <div class="bw-dots"><i></i><i></i><i></i></div>
-            <div class="bw-tab on"><span class="fav wl"></span>Feed · Workfolk<span class="x">×</span></div>
+            <div class="bw-tab on"><span class="fav"></span>Feed · Workfolk<span class="x">×</span></div>
             <div class="bw-tab"><span class="fav cal"></span>Calendar</div>
             <span class="bw-plus">+</span>
           </div>
           <div class="bw-bar">
             <span class="bw-nav" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></span>
             <div class="bw-url" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>workfolk.example<em>/feed</em></span></div>
-            <button class="bw-ext on" id="ext" type="button" aria-label="Open the Mute AI popup" aria-expanded="false" aria-controls="popup"><img src="icon.png" alt=""></button>
-            <span class="bw-avatar" aria-hidden="true">S</span>
+            <button class="bw-ext" id="ext" type="button" aria-label="Open the Mute AI popup" aria-expanded="false" aria-controls="popup"><img src="icon.png" alt=""></button>
           </div>
           <div class="net">
-            <div class="popup" id="popup" role="status" hidden><strong>Mute AI</strong><span id="popup-status">Mute AI is active</span></div>
+            <div class="popup" id="popup" hidden><strong>Mute AI</strong><span id="popup-status">Mute AI is active</span></div>
             <div class="net-bar">
               <span class="net-logo"><i></i>Workfolk</span>
               <label class="mute-switch">Mute AI<input type="checkbox" role="switch" id="mute" checked></label>
               <span class="net-search" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</span>
-              <span class="net-icons" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.500 6.500 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 7M21.500 20a6.500 6.500 0 0 0-4-6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></span>
+              <span class="net-icons" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></span>
             </div>
             <div class="net-grid">
               <aside class="net-left" aria-hidden="true">
-                <div class="ncard"><div class="me-top"></div><div class="me"><span class="av" style="--a:#f3e3c8"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 44c-4-28 44-28 40 0z" fill="#3a2620"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="#2a3a63"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="#c98f66"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="#c98f66"/><path d="M33 38c8 0 26 0 34-6 0-18-36-16-34 6z" fill="#3a2620"/></svg></span><strong>Sam</strong><span>Workshop manager</span></div>
-                <div class="me-list"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>Saved posts</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/></svg>Groups</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</span></div></div>
+                <div class="ncard"><div class="me-top"></div><div class="me"><span class="av" style="--a:#f3e3c8;--k:#c98f66;--h:#3a2620;--t:#2a3a63"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><strong>Sam</strong><span>Workshop manager</span></div><div class="me-num">Connections<b>214</b></div><div class="me-num">Post views<b>38</b></div></div>
+                <div class="ncard me-list"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>Saved posts</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg>Groups</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Events</span></div>
               </aside>
-              <div class="feed" id="feed">
+              <div class="feed-col">
                 <form class="ncard composer" id="composer"><input id="draft" type="text" maxlength="200" autocomplete="off" aria-label="Write a post" placeholder="Write a post to test it"><button type="submit">Post</button></form>
-                <article class="ncard post"><div class="post-head"><span class="av" style="--a:#cfd9ea"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 44c-4-28 44-28 40 0z" fill="#8a5a32"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="#33394a"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="#eac0a0"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="#eac0a0"/><path d="M33 38c8 0 26 0 34-6 0-18-36-16-34 6z" fill="#8a5a32"/></svg></span><div><strong>Theo</strong><span>Growth advisor</span></div></div><div class="post-body"><p class="post-text">Excited to share my new AI tool. It writes your posts, your replies and your out of office. The future of AI is here.</p><div class="link"><i></i><span><b>Never write a post again</b><small>postpilot.example</small></span></div></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.500 2.500 3.500L13 9h6a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></article><article class="ncard post"><div class="post-head"><span class="av" style="--a:#e8d3bd"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27 46c-3-30 49-30 46 0l3 28H24z" fill="#2b1d17"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="#2f7a66"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="#b9784f"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="#b9784f"/><path d="M34 40c6-2 22-4 27-12 3 6 5 8 6 14 1-22-34-24-33-2z" fill="#2b1d17"/></svg></span><div><strong>Maya</strong><span>Runs a packing floor</span></div></div><div class="post-body"><p class="post-text">We cut packing time from nine minutes to four. No new software. We moved the tape.</p><div class="pic" aria-hidden="true"><svg viewBox="0 0 560 168" preserveAspectRatio="xMidYMid slice"><path d="M0 0h560v168H0z" fill="#e9dcc8"/><path d="M0 118h560v50H0z" fill="#b98a5c"/><path d="M0 118h560v5H0z" fill="#8f6640"/><g><path d="M70 50h110v68H70z" fill="#d3a06a"/><path d="M70 50h110v14H70z" fill="#c18e59"/><path d="M117 50h16v68h-16z" fill="#f1dfc2"/><path d="M196 74h74v44h-74z" fill="#dcae7b"/><path d="M226 74h13v44h-13z" fill="#f1dfc2"/><path d="M92 22h64v28H92z" fill="#dcae7b"/><path d="M119 22h11v28h-11z" fill="#f1dfc2"/></g><g transform="translate(330 78)"><circle r="37" cy="3" fill="#2f7a66"/><circle r="25" cy="3" fill="#f1dfc2"/><circle r="15" cy="3" fill="#e9dcc8"/><path d="M0 34h74v6H0z" fill="#2f7a66"/></g><g transform="translate(430 30)"><rect width="76" height="88" rx="6" fill="#fff"/><rect x="12" y="14" width="52" height="7" rx="3" fill="#c2592f"/><path d="M12 34h44M12 46h52M12 58h36M12 70h46" stroke="#cfc5b6" stroke-width="5" stroke-linecap="round"/></g></svg></div></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.500 2.500 3.500L13 9h6a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></article><article class="ncard post"><div class="post-head"><span class="av" style="--a:#f0cfc4"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="16" r="10" fill="#c4803c"/><path d="M30 44c-2-26 42-26 40 0z" fill="#c4803c"/><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="#8f3f4f"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="#f0c9ad"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="#f0c9ad"/><path d="M33 40c4-8 30-8 34 0 1-20-35-20-34 0z" fill="#c4803c"/></svg></span><div><strong>Lena</strong><span>Hiring for a small team</span></div></div><div class="post-body"><p class="post-text">We are looking for a support lead who likes phone calls. Four days a week, real lunch breaks.</p></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.500 2.500 3.500L13 9h6a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></article><article class="ncard post"><div class="post-head"><span class="av" style="--a:#d5e0cf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 104c0-26 16-32 36-32s36 6 36 32z" fill="#c2592f"/><path d="M42 58h16v16c-4 6-12 6-16 0z" fill="#8a5638"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="#8a5638"/><path d="M35 52c2 18 28 18 30 0l2 4c-3 20-31 20-34 0z" fill="#1d1512"/></svg></span><div><strong>Omar</strong><span>Speaker, founder, dad</span></div></div><div class="post-body"><p class="post-text">I replaced my Monday stand-up with 10 ChatGPT prompts. Here is the list.</p><div class="pic hype" aria-hidden="true"><span>10 prompts.<br>Zero meetings.</span></div></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.500 2.500 3.500L13 9h6a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></article>
+                <div class="feed-view" id="feed-view">
+                  <div class="feed" id="feed">
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#cfd9ea;--k:#eac0a0;--h:#8a5a32;--t:#33394a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><strong>Theo</strong><span>Growth advisor</span></div></div>
+                      <div class="post-main"><p class="post-text">Excited to share my new AI tool. It writes your posts, your replies and your out of office. The future of AI is here.</p><div class="link" aria-hidden="true"><i></i><span><b>Never write a post again</b><small>postpilot.example</small></span></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#e8d3bd;--k:#b9784f;--h:#2b1d17;--t:#2f7a66"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-long"/></svg></span><div><strong>Maya</strong><span>Runs a packing floor</span></div></div>
+                      <div class="post-main"><p class="post-text">We cut packing time from nine minutes to four. No new software. We moved the tape.</p><div class="pic" aria-hidden="true"><svg viewBox="0 0 560 168" preserveAspectRatio="xMidYMid slice"><path d="M0 0h560v168H0z" fill="#e9dcc8"/><path d="M0 118h560v50H0z" fill="#b98a5c"/><path d="M0 118h560v5H0z" fill="#8f6640"/><g><path d="M70 50h110v68H70z" fill="#d3a06a"/><path d="M70 50h110v14H70z" fill="#c18e59"/><path d="M117 50h16v68h-16z" fill="#f1dfc2"/><path d="M196 74h74v44h-74z" fill="#dcae7b"/><path d="M226 74h13v44h-13z" fill="#f1dfc2"/><path d="M92 22h64v28H92z" fill="#dcae7b"/><path d="M119 22h11v28h-11z" fill="#f1dfc2"/></g><g transform="translate(330 78)"><circle r="37" cy="3" fill="#2f7a66"/><circle r="25" cy="3" fill="#f1dfc2"/><circle r="15" cy="3" fill="#e9dcc8"/><path d="M0 34h74v6H0z" fill="#2f7a66"/></g><g transform="translate(430 30)"><rect width="76" height="88" rx="6" fill="#fff"/><rect x="12" y="14" width="52" height="7" rx="3" fill="#c2592f"/><path d="M12 34h44M12 46h52M12 58h36M12 70h46" stroke="#cfc5b6" stroke-width="5" stroke-linecap="round"/></g></svg></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#d5e0cf;--k:#8a5638;--h:#1d1512;--t:#c2592f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><strong>Omar</strong><span>Speaker, founder, dad</span></div></div>
+                      <div class="post-main"><p class="post-text">I replaced my Monday stand-up with 10 ChatGPT prompts. Here is the list.</p><div class="pic hype" aria-hidden="true"><span>10 prompts.<br>Zero meetings.</span></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#f0cfc4;--k:#f0c9ad;--h:#c4803c;--t:#8f3f4f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-bun"/></svg></span><div><strong>Lena</strong><span>Hiring for a small team</span></div></div>
+                      <div class="post-main"><p class="post-text">We are looking for a support lead who likes phone calls. Four days a week, real lunch breaks.</p><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#dcd6ea;--k:#efc7a8;--h:#a8763e;--t:#3d4f7a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><strong>Nils</strong><span>Product coach</span></div></div>
+                      <div class="post-main"><p class="post-text">Unpopular opinion: if your roadmap is not AI-native by Friday, you do not have a roadmap.</p><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#dbe3f2;--k:#d9a27c;--h:#4a2a1c;--t:#a8642f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-long"/></svg></span><div><strong>Ines</strong><span>Furniture maker</span></div></div>
+                      <div class="post-main"><p class="post-text">We changed the varnish on every chair we sell. It takes a day longer, and nobody has sent one back since.</p><div class="pic" aria-hidden="true"><svg viewBox="0 0 560 168" preserveAspectRatio="xMidYMid slice"><path d="M0 0h560v168H0z" fill="#dfe6e3"/><path d="M0 130h560v38H0z" fill="#b9a68c"/><g fill="none" stroke="#8a4f28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M228 26v116M314 26v116M228 34c28-10 58-10 86 0M228 56c28-8 58-8 86 0"/><path d="M212 92l-8 54M330 92l8 54"/></g><path d="M204 84h134l8 16H196z" fill="#a8642f"/><g transform="translate(404 74)"><rect width="62" height="62" rx="6" fill="#2f7a66"/><rect x="-4" y="-8" width="70" height="14" rx="4" fill="#25614f"/><path d="M12 30h38" stroke="#f1dfc2" stroke-width="6" stroke-linecap="round"/></g><path d="M92 136V74M92 90c-20-2-28-16-26-32 18 2 28 14 26 32zM92 78c18-2 26-14 24-30-16 2-26 14-24 30z" fill="#4c7a52" stroke="#4c7a52" stroke-width="4"/><path d="M72 112h40l-6 30H78z" fill="#c2592f"/></svg></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#d3e4e2;--k:#e3b592;--h:#4a4a4f;--t:#1f3b4d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><strong>Viktor</strong><span>Automation consultant</span></div></div>
+                      <div class="post-main"><p class="post-text">I let an autonomous agent run my inbox for a week. Seven lessons, one slide each.</p><div class="pic hype" aria-hidden="true"><span>7 lessons.<br>Swipe.</span></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#f4dfb4;--k:#7a4a30;--h:#1f1512;--t:#b5506a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-bun"/></svg></span><div><strong>Grace</strong><span>Bakery owner</span></div></div>
+                      <div class="post-main"><p class="post-text">Our sourdough starter turned ten today. That makes it older than both of our ovens.</p><div class="pic" aria-hidden="true"><svg viewBox="0 0 560 168" preserveAspectRatio="xMidYMid slice"><path d="M0 0h560v168H0z" fill="#ead9bd"/><path d="M0 126h560v42H0z" fill="#7b5a42"/><path d="M168 126c-16-68 36-88 112-88s128 20 112 88z" fill="#b9753a"/><path d="M182 118c-8-50 34-68 98-68s106 18 98 68z" fill="#cf8c4b"/><g stroke="#f3dcb2" stroke-width="8" stroke-linecap="round"><path d="M226 98c6-20 18-32 34-36M272 98c6-22 18-34 34-38M318 100c6-18 14-28 28-32"/></g><path d="M64 126V66c0-10 40-10 40 0v60z" fill="#f7f0e2"/><path d="M64 84h40v16H64z" fill="#c2592f"/><g stroke="#c79a4b" stroke-width="5" stroke-linecap="round"><path d="M460 126c-4-30 0-54 14-76M474 50l-14 8M470 62l14 2M464 78l-13 4M462 94l14 2"/></g></svg></div><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#cfd9ea;--k:#eac0a0;--h:#8a5a32;--t:#33394a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><strong>Theo</strong><span>Growth advisor</span></div></div>
+                      <div class="post-main"><p class="post-text">Machine learning changed how I order coffee. My take on what that means for leadership.</p><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                    <article class="ncard post">
+                      <div class="post-head"><span class="av" style="--a:#ecd9cc;--k:#e8b999;--h:#6b3f22;--t:#4c6b3c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><strong>Bram</strong><span>Site engineer</span></div></div>
+                      <div class="post-main"><p class="post-text">Bridge inspection day. Forty bolts, one thermos, no surprises.</p><div class="post-foot" aria-hidden="true"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 3.5L13 9h6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>Like</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>Send</span></div></div>
+                    </article>
+                  </div>
+                </div>
               </div>
               <aside class="net-right" aria-hidden="true">
                 <div class="ncard side"><h4>Around your trade</h4><p>Cork suppliers face a dry spring<small>Materials</small></p><p>Shared workshops open in more small towns<small>Local</small></p><p>Why teams are bringing back paper checklists<small>Work habits</small></p></div>
+                <div class="ncard side"><h4>This week</h4><p>Timber fair, hall 3<small>Thursday, 10:00</small></p><p>Open workshop night<small>Friday, 18:30</small></p></div>
               </aside>
             </div>
           </div>
         </div>
-        <div class="tally" id="tally" role="status"><b id="tally-n">2 of 4 posts covered</b><span id="tally-w">Matched: AI tool, ChatGPT</span></div>
+        <div class="tally" id="tally"><img src="icon.png" alt="" width="24" height="24"><b id="tally-n">In this demo</b><span id="tally-w">Matched: AI tool, ChatGPT</span><div class="feed-nav"><button type="button" id="feed-up" aria-label="Previous posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="feed-down" aria-label="More posts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+        <div class="cursor you" id="you" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.5L10 21z"/></svg><span>You</span></div>
       </div>
     </div>
   </div>
 
-  <section class="sec" id="features">
+  <!-- Words it listens for, all from the pattern list in detect.js -->
+  <div class="word-strip">
+    <p class="strip-label">Some of the words it listens for</p>
+    <div class="strip-viewport">
+      <ul class="strip-track" aria-label="Words it listens for"><li>ChatGPT</li><li>artificial intelligence</li><li>AI-powered</li><li>prompt engineering</li><li>machine learning</li><li>Copilot</li><li>the future of AI</li><li>Midjourney</li><li>AGI</li><li>generative AI</li><li>chatbots</li><li>OpenAI</li><li>AI game-changer</li><li>neural networks</li><li>Gemini</li><li>autonomous agents</li><li>the era of AI</li><li>Claude</li><li>AI-native</li><li>superintelligence</li></ul>
+      <ul class="strip-track" aria-hidden="true"><li>ChatGPT</li><li>artificial intelligence</li><li>AI-powered</li><li>prompt engineering</li><li>machine learning</li><li>Copilot</li><li>the future of AI</li><li>Midjourney</li><li>AGI</li><li>generative AI</li><li>chatbots</li><li>OpenAI</li><li>AI game-changer</li><li>neural networks</li><li>Gemini</li><li>autonomous agents</li><li>the era of AI</li><li>Claude</li><li>AI-native</li><li>superintelligence</li></ul>
+    </div>
+  </div>
+
+  <!-- What it does -->
+  <section id="what">
     <div class="wrap">
-      <div class="sec-head"><div class="kicker">What it does</div><h2>Quiet, not gone</h2></div>
-      <div class="bento">
+      <div class="sec-head">
+        <div class="kicker">What it does</div>
+        <h2>Covers it. Never deletes it</h2>
+        <p>Mute AI checks the text of each post in your feed. If it finds a word about AI, it puts a cover over the post and leaves the rest alone.</p>
+      </div>
+      <div class="modes">
+        <article class="mode">
+          <div class="mode-top"><span class="tag">match</span></div>
+          <div class="mode-art" aria-hidden="true"><div class="mp"><header><span class="av" style="--a:#cfd9ea;--k:#eac0a0;--h:#8a5a32;--t:#33394a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Theo</b><small>Growth advisor</small></div></header><div class="mp-b"><p>I built an <span class="hit">AI-powered</span> planner with <span class="hit h2">ChatGPT</span> and a little <span class="hit h3">prompt engineering</span>.</p><i class="beam"></i></div></div></div>
+          <div class="mode-txt"><h3>Looks for the words</h3><p>77 patterns: tool names, company names and stock phrases. The word AI on its own counts too.</p></div>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><span class="tag">cover</span></div>
+          <div class="mode-art" aria-hidden="true"><div class="mp m-cover"><header><span class="av" style="--a:#d5e0cf;--k:#8a5638;--h:#1d1512;--t:#c2592f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Omar</b><small>Speaker, founder, dad</small></div></header><div class="mp-b"><p>I replaced my Monday stand-up with 10 ChatGPT prompts. Here is the list.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div></div>
+          <div class="mode-txt"><h3>Covers the match</h3><p>The post blurs behind a cover. You still see who posted it, so you know what you're skipping.</p></div>
+        </article>
+        <article class="mode">
+          <div class="mode-top"><span class="tag">show</span></div>
+          <div class="mode-art" aria-hidden="true"><div class="m-show"><div class="mp"><header><span class="av" style="--a:#dcd6ea;--k:#efc7a8;--h:#a8763e;--t:#3d4f7a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Nils</b><small>Product coach</small></div></header><div class="mp-b"><p>Unpopular opinion: if your roadmap is not AI-native by Friday, you do not have a roadmap. Thread below.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div><svg class="mcur" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.8 2.7 6 2.6-1.1-2.6-5.9h5.6z"/></svg></div></div>
+          <div class="mode-txt"><h3>Shows it if you ask</h3><p>Curious about one? Click Show Post and that post opens. The others stay covered.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="kicker">How it works</div>
+        <h2>One switch. Then just scroll</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">Step 1</div>
+          <div class="step-art" aria-hidden="true"><div class="art-stage s1">
+            <div class="s1-win">
+              <div class="s1-head"><img src="icon.png" alt=""><div><strong>Mute AI</strong><span></span></div></div>
+              <span class="s1-btn"><span class="go">Add to Chrome</span><span class="done">Added ✓</span></span>
+              <div class="s1-lines"><i></i><i></i></div>
+            </div>
+            <svg class="mcur" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.8 2.7 6 2.6-1.1-2.6-5.9h5.6z"/></svg>
+          </div></div>
+          <div class="step-txt"><h3>Add it to Chrome</h3><p>It's in the Chrome Web Store. There is no account to make.</p></div>
+        </div>
+        <div class="step">
+          <div class="n">Step 2</div>
+          <div class="step-art" aria-hidden="true"><div class="art-stage s2">
+            <div class="s2-win">
+              <div class="s2-bar"><i class="nl"></i><span class="s2-sw">Mute AI<b class="sw"></b></span><span class="s2-search"></span></div>
+              <div class="s2-cards"><div><i></i><i></i></div><div><i></i><i></i></div></div>
+            </div>
+            <svg class="mcur" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.8 2.7 6 2.6-1.1-2.6-5.9h5.6z"/></svg>
+          </div></div>
+          <div class="step-txt"><h3>Flip the switch</h3><p>Open LinkedIn and look next to the search box. It starts off, so nothing changes until you turn it on.</p></div>
+        </div>
+        <div class="step">
+          <div class="n">Step 3</div>
+          <div class="step-art" aria-hidden="true"><div class="art-stage s3"><div class="s3-view"><div class="s3-list">
+            <div class="mp"><header><span class="av" style="--a:#e8d3bd;--k:#b9784f;--h:#2b1d17;--t:#2f7a66"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-long"/></svg></span><div><b>Maya</b><small>Runs a packing floor</small></div></header><div class="mp-b"><p>No new software. We moved the tape.</p></div></div>
+            <div class="mp"><header><span class="av" style="--a:#d3e4e2;--k:#e3b592;--h:#4a4a4f;--t:#1f3b4d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Viktor</b><small>Automation consultant</small></div></header><div class="mp-b"><p>I let an autonomous agent run my inbox for a week.</p><div class="cover late"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div>
+            <div class="mp"><header><span class="av" style="--a:#f0cfc4;--k:#f0c9ad;--h:#c4803c;--t:#8f3f4f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-bun"/></svg></span><div><b>Lena</b><small>Hiring for a small team</small></div></header><div class="mp-b"><p>We need a support lead who likes phone calls.</p></div></div>
+          </div></div></div></div>
+          <div class="step-txt"><h3>Scroll as usual</h3><p>Posts about AI are covered as they load. Everything else looks the way it always did.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it matches -->
+  <section id="match">
+    <div class="wrap">
+      <div class="panel" id="match-panel">
+        <div>
+          <div class="kicker">How it matches</div>
+          <h2>It reads words, not meaning</h2>
+          <p class="lede">Every post goes through the same check. Find one of the words and the cover goes on. Find none and the post is left alone.</p>
+          <ul class="ticks">
+            <li>77 patterns, plus the word AI by itself</li>
+            <li>Capitals don't matter: chatgpt and ChatGPT both count</li>
+            <li>Words inside a photo or video are not read</li>
+            <li>A post written by AI that never mentions it stays in your feed</li>
+          </ul>
+        </div>
+        <div class="panel-art" aria-hidden="true">
+          <div class="dd">
+            <div class="dd-label">In the feed</div>
+            <div class="dd-row"><div class="mp pl"><header><span class="av" style="--a:#d5e0cf;--k:#8a5638;--h:#1d1512;--t:#c2592f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Omar</b><small>Speaker</small></div></header><div class="mp-b"><p>I replaced my Monday stand-up with 10 <span class="hit">ChatGPT</span> prompts.</p><i class="beam"></i></div></div><div class="mp pr"><header><span class="av" style="--a:#e8d3bd;--k:#b9784f;--h:#2b1d17;--t:#2f7a66"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-long"/></svg></span><div><b>Maya</b><small>Packing floor</small></div></header><div class="mp-b"><p>We cut packing time from nine minutes to four. We moved the tape.</p><i class="beam"></i></div></div></div>
+            <div class="dd-wires in"><div class="l"><b></b></div><div class="r"><b></b></div></div>
+            <div class="dd-hub"><img src="icon.png" alt="">Mute AI<span>77 patterns + AI</span></div>
+            <div class="dd-wires out"><div class="l"><b></b><em class="dd-tag">ChatGPT</em></div><div class="r"><b></b><em class="dd-tag">no match</em></div></div>
+            <div class="dd-row"><div class="mp rl"><header><span class="av" style="--a:#d5e0cf;--k:#8a5638;--h:#1d1512;--t:#c2592f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Omar</b><small>Speaker</small></div></header><div class="mp-b"><p>I replaced my Monday stand-up with 10 ChatGPT prompts.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div><div class="mp rr"><header><span class="av" style="--a:#e8d3bd;--k:#b9784f;--h:#2b1d17;--t:#2f7a66"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-long"/></svg></span><div><b>Maya</b><small>Packing floor</small></div></header><div class="mp-b"><p>We cut packing time from nine minutes to four. We moved the tape.</p></div></div></div>
+            <div class="dd-label">What you see</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Try it: same rules, your sentence -->
+  <section id="try">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Try the rules</div>
+        <h2>Type a post. See what happens</h2>
+        <p>This runs the same matching code as the extension, including the times it gets one wrong.</p>
+      </div>
+      <div class="panel tester" id="tester">
+        <div>
+          <h3>Your post</h3>
+          <label for="t-in">Type anything, or start from one of these.</label>
+          <textarea id="t-in" maxlength="220" spellcheck="false">Excited to share my new AI tool.</textarea>
+          <div class="t-ex" role="group" aria-label="Example posts">
+            <button type="button" aria-pressed="true" data-t="Excited to share my new AI tool.">Mentions AI</button>
+            <button type="button" aria-pressed="false" data-t="We fixed the squeaky door. It took four minutes.">No AI words</button>
+            <button type="button" aria-pressed="false" data-t="Leadership is not a title. It is a mindset. Agree?">Written by AI, never says so</button>
+            <button type="button" aria-pressed="false" data-t="Claude from accounts brought cake again.">Someone called Claude</button>
+          </div>
+        </div>
+        <div class="panel-art t-art">
+          <div class="mp t-post" aria-hidden="true"><header><span class="av" style="--a:#f3e3c8;--k:#c98f66;--h:#3a2620;--t:#2a3a63"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Sam</b><small>Just now</small></div></header><div class="mp-b"><p id="t-out">Excited to share my new AI tool.</p></div></div>
+          <p class="verdict hit-on" id="t-verdict"><i></i><b>Covered</b><span>matched "AI tool"</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="kicker">Features</div>
+        <h2>One job. Done carefully</h2>
+        <p>The details that keep it out of your way while you scroll.</p>
+      </div>
+      <div class="feats bento">
         <article class="feat big">
-          <h3>Looks for the words</h3>
-          <p>It checks each post against 77 patterns: tool names, common phrases and the word AI itself.</p>
-          <div class="viz v-words" aria-hidden="true"><div class="vw-post">I built an <mark>AI-powered</mark> planner with <mark>ChatGPT</mark> and a little <mark>prompt engineering</mark>.</div>
-          <div class="vw-chips"><span>machine learning</span><span>OpenAI</span><span>chatbot</span><span>AGI</span><span>Copilot</span><span>the future of AI</span></div></div>
+          <h3>Keeps up as you scroll</h3>
+          <p>New posts are checked as LinkedIn loads them.</p>
+          <div class="viz" aria-hidden="true"><div class="bf"><div class="bf-bar"><i class="nl"></i>Workfolk<span>Mute AI<b class="sw"></b></span></div><div class="bf-view"><div class="bf-list">
+            <div class="mp"><header><span class="av" style="--a:#f0cfc4;--k:#f0c9ad;--h:#c4803c;--t:#8f3f4f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-bun"/></svg></span><div><b>Lena</b><small>Hiring</small></div></header><div class="mp-b"><p>We need a support lead who likes phone calls. Four days a week, real lunch breaks, and a desk by the window.</p></div></div>
+            <div class="mp"><header><span class="av" style="--a:#dcd6ea;--k:#efc7a8;--h:#a8763e;--t:#3d4f7a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Nils</b><small>Product coach</small></div></header><div class="mp-b"><p>Unpopular opinion: if your roadmap is not AI-native by Friday, you do not have a roadmap. Thread below.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div>
+            <div class="mp"><header><span class="av" style="--a:#ecd9cc;--k:#e8b999;--h:#6b3f22;--t:#4c6b3c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Bram</b><small>Site engineer</small></div></header><div class="mp-b"><p>Bridge inspection day. Forty bolts, one thermos, no surprises. The river was high but the view from the top was worth it.</p></div></div>
+            <div class="mp"><header><span class="av" style="--a:#d3e4e2;--k:#e3b592;--h:#4a4a4f;--t:#1f3b4d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Viktor</b><small>Automation consultant</small></div></header><div class="mp-b"><p>I let an autonomous agent run my inbox for a week. Here are seven lessons, one slide each. Number four will shock you.</p><div class="cover c3"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div>
+            <div class="mp"><header><span class="av" style="--a:#f0cfc4;--k:#f0c9ad;--h:#c4803c;--t:#8f3f4f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-bun"/></svg></span><div><b>Lena</b><small>Hiring</small></div></header><div class="mp-b"><p>We need a support lead who likes phone calls. Four days a week, real lunch breaks, and a desk by the window.</p></div></div>
+            <div class="mp"><header><span class="av" style="--a:#dcd6ea;--k:#efc7a8;--h:#a8763e;--t:#3d4f7a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Nils</b><small>Product coach</small></div></header><div class="mp-b"><p>Unpopular opinion: if your roadmap is not AI-native by Friday, you do not have a roadmap. Thread below.</p><div class="cover c5"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div>
+            <div class="mp"><header><span class="av" style="--a:#ecd9cc;--k:#e8b999;--h:#6b3f22;--t:#4c6b3c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Bram</b><small>Site engineer</small></div></header><div class="mp-b"><p>Bridge inspection day. Forty bolts, one thermos, no surprises. The river was high but the view from the top was worth it.</p></div></div>
+            <div class="mp"><header><span class="av" style="--a:#d3e4e2;--k:#e3b592;--h:#4a4a4f;--t:#1f3b4d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Viktor</b><small>Automation consultant</small></div></header><div class="mp-b"><p>I let an autonomous agent run my inbox for a week. Here are seven lessons, one slide each. Number four will shock you.</p><div class="cover c3"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div>
+          </div></div></div></div>
+        </article>
+        <article class="feat wide">
+          <h3>Names stay visible</h3>
+          <p>You see who posted before you decide to look.</p>
+          <div class="viz" aria-hidden="true"><div class="nm"><div class="mp"><header><span class="av" style="--a:#cfd9ea;--k:#eac0a0;--h:#8a5a32;--t:#33394a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Theo</b><small>Growth advisor</small></div></header><div class="mp-b"><p>Machine learning changed how I order coffee.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div><div class="mp"><header><span class="av" style="--a:#d3e4e2;--k:#e3b592;--h:#4a4a4f;--t:#1f3b4d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><div><b>Viktor</b><small>Consultant</small></div></header><div class="mp-b"><p>I let an autonomous agent run my inbox.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div></div></div>
         </article>
         <article class="feat">
-          <h3>Covers, never deletes</h3>
-          <p>The name stays visible. Click Show Post to read the rest.</p>
-          <div class="viz" aria-hidden="true"><div class="v-peel"><div><b class="sk"></b><b class="sk"></b><b class="sk"></b></div><u><em>Show Post</em></u></div></div>
+          <h3>Remembers the switch</h3>
+          <p>Turn it on once. It's still on next time.</p>
+          <div class="viz" aria-hidden="true"><div class="rm"><div class="rm-msg">window closed</div><div class="rm-win"><div class="rm-top"><i></i><i></i><i></i></div><div class="rm-sw">Mute AI<b class="sw"></b></div></div></div><div class="rm-note">Saved on your device</div></div>
         </article>
         <article class="feat">
-          <h3>Saves one thing</h3>
-          <p>Whether the switch is on or off, on your device.</p>
-          <div class="viz v-store" aria-hidden="true"><div>aiFilterEnabled<b>true</b></div></div>
+          <h3>Pictures go too</h3>
+          <p>The photo or link card under the text is covered with it.</p>
+          <div class="viz" aria-hidden="true"><div class="pc"><div class="mp"><header><span class="av" style="--a:#d5e0cf;--k:#8a5638;--h:#1d1512;--t:#c2592f"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Omar</b><small>Speaker</small></div></header><div class="mp-b"><p>10 ChatGPT prompts.</p><div class="pic hype" aria-hidden="true"><span>Zero meetings.</span></div><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div></div></div>
+        </article>
+        <article class="feat wide">
+          <h3>Light or dark</h3>
+          <p>The cover follows LinkedIn's own theme.</p>
+          <div class="viz" aria-hidden="true"><div class="th"><div class="th-box"><div class="mp th-l"><header><span class="av" style="--a:#dcd6ea;--k:#efc7a8;--h:#a8763e;--t:#3d4f7a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Nils</b><small>Product coach</small></div></header><div class="mp-b"><p>If your roadmap is not AI-native by Friday, you do not have a roadmap.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div><div class="mp th-d"><header><span class="av" style="--a:#dcd6ea;--k:#efc7a8;--h:#a8763e;--t:#3d4f7a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-beard"/></svg></span><div><b>Nils</b><small>Product coach</small></div></header><div class="mp-b"><p>If your roadmap is not AI-native by Friday, you do not have a roadmap.</p><div class="cover"><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg><strong>AI Content Detected</strong><u>Show Post</u></div></div></div></div><i class="th-line"></i></div></div>
+        </article>
+        <article class="feat wide">
+          <h3>Goes easier on Hindi</h3>
+          <p>Next to words like bhai or chai, a lone "AI" is not enough to cover a post.</p>
+          <div class="viz" aria-hidden="true"><div class="hi">
+            <div class="hi-row"><span class="av" style="--a:#e4dccf;--k:#9c6240;--h:#17110f;--t:#7a4f9a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-short"/></svg></span><p><span class="hit soft">Bhai</span>, AI toh har jagah hai</p><span class="hi-tag">stays</span></div>
+            <div class="hi-row cov"><span class="av" style="--a:#d6e6dc;--k:#a56c48;--h:#1c1310;--t:#c0563c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#av-long"/></svg></span><p>Bhai, I made this <span class="hit">using AI</span></p><span class="hi-tag">covered</span></div>
+          </div></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="how">
+  <!-- Privacy -->
+  <section class="privacy-band" id="privacy">
     <div class="wrap">
-      <div class="sec-head"><div class="kicker">How it works</div><h2>One switch in the top bar</h2></div>
-      <ol class="steps">
-        <li class="step"><div class="n">Step 1</div>
-          <div class="step-art" aria-hidden="true"><div class="a-win s-net"><div class="s-row"><i></i><span class="s-switch">Mute AI<u></u></span><b class="sk"></b></div><div class="s-card"><b class="sk" style="width:36%"></b><b class="sk" style="width:86%"></b><b class="sk" style="width:62%"></b></div></div></div>
-          <div class="step-txt"><h3>Open LinkedIn</h3><p>After you add the extension, a Mute AI switch appears next to the search box.</p></div></li>
-        <li class="step"><div class="n">Step 2</div>
-          <div class="step-art" aria-hidden="true"><div class="s-big">Mute AI<u></u></div><svg class="mcur" style="left:calc(50% + 82px);top:118px;width:22px;height:28px" viewBox="0 0 16 20"><path d="M1.5 1.5v15l4-3.8 2.7 6 2.6-1.1-2.6-5.9h5.6z"/></svg></div>
-          <div class="step-txt"><h3>Flip it on</h3><p>It starts off. Turn it on once and it stays on the next time you open LinkedIn.</p></div></li>
-        <li class="step"><div class="n">Step 3</div>
-          <div class="step-art" aria-hidden="true"><div class="s-post"><b class="sk" style="width:38%"></b><b class="sk" style="margin-top:28px"></b><b class="sk" style="width:80%;margin-top:12px"></b><b class="sk" style="width:90%;margin-top:12px"></b><div class="cover"><strong>AI Content Detected</strong><u>Show Post</u></div></div></div>
-          <div class="step-txt"><h3>Scroll as usual</h3><p>Posts about AI get covered as they load. Curious about one? Show it.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-head"><div class="kicker">Questions</div><h2>Before you add it</h2></div>
-      <div class="faq-list">
-        <details><summary>Does it catch posts written by AI?</summary><div class="answer"><p>No. It covers posts that talk about AI. A post written with AI that never mentions it will stay in your feed.</p></div></details>
-        <details><summary>Can it get one wrong?</summary><div class="answer"><p>Yes. It matches words, not meaning, so a post about someone called Claude gets covered too. Click Show Post to read it.</p></div></details>
-        <details><summary>Does it read or send my data?</summary><div class="answer"><p>It reads the text of posts inside your browser to check for matches. It sends nothing anywhere and only saves whether the switch is on. The <a href="privacy.html">privacy page</a> lists each permission.</p></div></details>
-        <details><summary>Does it work on other sites?</summary><div class="answer"><p>No. It only runs on www.linkedin.com.</p></div></details>
-        <details><summary>What does it cost?</summary><div class="answer"><p>Nothing. There is no paid plan and no account.</p></div></details>
+      <div class="panel">
+        <div>
+          <div class="kicker">Private by default</div>
+          <h2>Your feed stays in your browser</h2>
+          <p class="lede">Mute AI checks posts on the page you already have open. There's no account, no server and no analytics.</p>
+          <ul class="ticks">
+            <li>It makes no network requests</li>
+            <li>It saves one thing: whether the switch is on</li>
+            <li>It runs on www.linkedin.com and nowhere else</li>
+            <li>Remove the extension and that setting goes with it</li>
+          </ul>
+          <p class="more"><a href="privacy">See what it reads and saves →</a></p>
+        </div>
+        <div class="panel-art" aria-hidden="true">
+          <div class="lock">
+            <i></i><i></i><i></i>
+            <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.3"/></svg>
+            <em>In your browser</em>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Get it -->
+  <section id="get">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="kicker">Get Mute AI</div>
+        <h2>Add it, or read the code</h2>
+      </div>
+      <div class="stores">
+        <a href="https://chromewebstore.google.com/detail/mute-ai/necbjnkaogifcelnmlgcmocldhnmdkdp" target="_blank" rel="noopener">
+          <span class="head"><img class="ico" src="chrome.svg" alt="" width="32" height="32"><strong>Chrome</strong></span>
+          <span>Chrome 88 or later, on www.linkedin.com</span>
+          <span class="go">Chrome Web Store →</span>
+        </a>
+        <a href="https://github.com/Ragulsundaram/I-Hate-AI" target="_blank" rel="noopener">
+          <span class="head"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.2-.3-.5-1.4.1-3 0 0 .9-.3 3 1.200a10.500 10.500 0 0 1 5.600 0c2.100-1.400 3-1.200 3-1.200.6 1.600.2 2.700.1 3 .7.8 1.200 1.800 1.200 3 0 4.300-2.600 5.200-5.100 5.500.4.4.8 1 .8 2.100v3.100c0 .3.200.7.800.5A11.200 11.200 0 0 0 12 .8z"/></svg><strong>GitHub</strong></span>
+          <span>The whole extension, with the word list in one file</span>
+          <span class="go">Read the source →</span>
+        </a>
+        <a href="mailto:ragulsundaram15@gmail.com">
+          <span class="head"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg><strong>Contact</strong></span>
+          <span>A post it should have covered, or one it shouldn't have</span>
+          <span class="go">Send an email →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="kicker">Help</div>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq faq-list">
+        <details>
+          <summary>Does it catch posts written by AI?</summary>
+          <div class="answer"><p>No. It covers posts that talk about AI. A post written with AI that never mentions it stays in your feed.</p></div>
+        </details>
+        <details>
+          <summary>Can it get one wrong?</summary>
+          <div class="answer"><p>Yes, both ways. It matches words, not meaning, so a post about someone called Claude gets covered, and a post about AI that uses none of the words gets through. Click Show Post to read a covered one.</p></div>
+        </details>
+        <details>
+          <summary>Where is the switch?</summary>
+          <div class="answer"><p>In LinkedIn's top bar, next to the search box. It starts off. Clicking the extension's icon tells you whether it's on, but the switch itself is on the page.</p></div>
+        </details>
+        <details>
+          <summary>Can I add or remove words?</summary>
+          <div class="answer"><p>Not in this version. The list is fixed, and you can read all of it <a href="https://github.com/Ragulsundaram/I-Hate-AI/blob/main/linkedin-filter.js" target="_blank" rel="noopener">in the source</a>.</p></div>
+        </details>
+        <details>
+          <summary>Does it hide the post for anyone else?</summary>
+          <div class="answer"><p>No. The cover is only in your browser. It never mutes, reports or unfollows anyone.</p></div>
+        </details>
+        <details>
+          <summary>Does it read or send my data?</summary>
+          <div class="answer"><p>It reads the text of posts inside your browser to check for matches. It sends nothing anywhere and only saves whether the switch is on. The <a href="privacy">privacy page</a> lists each permission.</p></div>
+        </details>
+        <details>
+          <summary>Does it work on other sites?</summary>
+          <div class="answer"><p>No. It only runs on www.linkedin.com.</p></div>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <div class="answer"><p>Nothing. There is no paid plan and no account.</p></div>
+        </details>
+        <details>
+          <summary>Something's broken. Where do I report it?</summary>
+          <div class="answer"><p>Open an issue on <a href="https://github.com/Ragulsundaram/I-Hate-AI/issues" target="_blank" rel="noopener">GitHub</a>, or email <a href="mailto:ragulsundaram15@gmail.com">ragulsundaram15@gmail.com</a>.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closer -->
+  <div class="closer">
+    <div class="wrap">
+      <div class="box">
+        <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+        <h2>Less AI talk.<br>More feed.</h2>
+        <p>One switch, and one click to change your mind.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="https://chromewebstore.google.com/detail/mute-ai/necbjnkaogifcelnmlgcmocldhnmdkdp" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="btn" href="https://github.com/Ragulsundaram/I-Hate-AI" target="_blank" rel="noopener">Read the source</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <div class="row"><a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Mute AI</a><span>© 2026 Ragul Sundaram</span>
-      <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="mailto:ragulsundaram15@gmail.com">Contact</a></nav></div>
-    <div class="row"><strong>More by Ragul</strong>
-      <nav aria-label="More by Ragul"><a href="https://ragulsundaram.github.io/pindrop-site/">PinDrop</a><a href="https://divpic.in">DivPic</a><a href="https://ragulsundaram.github.io/agent-logbook-site/">Agent Logbook</a><a href="https://memestamil.in">MemesTamil</a></nav></div>
-    <small>Mute AI is not affiliated with LinkedIn or any AI company.</small>
+    <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Mute AI</a>
+    <span>© 2026 Ragul Sundaram</span>
+    <nav aria-label="Footer">
+      <a href="#faq">Help</a>
+      <a href="privacy">Privacy</a>
+      <a href="https://github.com/Ragulsundaram/I-Hate-AI" target="_blank" rel="noopener">Source</a>
+      <a href="https://github.com/Ragulsundaram/I-Hate-AI/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="mailto:ragulsundaram15@gmail.com">Contact</a>
+    </nav>
   </div>
+  <div class="wrap">
+    <strong>More by Ragul</strong>
+    <nav aria-label="More by Ragul">
+      <a href="https://ragulsundaram.github.io/pindrop-site/">PinDrop</a>
+      <a href="https://divpic.in">DivPic</a>
+      <a href="https://ragulsundaram.github.io/agent-logbook-site/">Agent Logbook</a>
+      <a href="https://memestamil.in">MemesTamil</a>
+    </nav>
+  </div>
+  <div class="wrap"><small>Mute AI is not affiliated with LinkedIn or any AI company.</small></div>
 </footer>
+
 <script src="detect.js"></script>
 <script src="demo.js"></script>
+<script src="page.js"></script>
 <script src="faq.js"></script>
 </body>
 </html>
